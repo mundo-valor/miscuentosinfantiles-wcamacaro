@@ -3,26 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis Cuentos Infantiles | Wilpia Camacaro de Rosales</title>
-  <meta name="description" content="Libro interactivo y landing page con los 24 cuentos infantiles completos de Wilpia Camacaro de Rosales.">
+  <title>Mis Cuentos Infantiles | Libro Digital Interactivo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-card: #121a2d;
-      --paper: #fbf8ee;
-      --paper-text: #2c2523;
-      --star-gold: #fbbf24;
-      --coral: #f43f5e;
+      --bg-desk: #0b1120;
+      --bg-panel: #1e293b;
+      --gold: #fbbf24;
       --sky: #38bdf8;
-      --emerald: #34d399;
-      --amber: #fb923c;
-      --violet: #a855f7;
-      --font-title: 'Fredoka', cursive, sans-serif;
-      --font-book: 'Literata', Georgia, serif;
-      --font-ui: 'Plus Jakarta Sans', sans-serif;
+      --coral: #f43f5e;
+      --book-shadow: rgba(0, 0, 0, 0.75);
     }
 
     * {
@@ -32,971 +26,478 @@
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-desk);
       color: #f8fafc;
-      font-family: var(--font-ui);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
-      line-height: 1.6;
     }
 
-    /* Fondo animado */
-    .stars-bg {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #090d16 75%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
+    /* Barra Superior */
     header {
-      padding: 1.5rem 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
     .brand {
-      font-family: var(--font-title);
-      font-size: 1.5rem;
-      color: var(--star-gold);
-      text-decoration: none;
+      font-family: 'Fredoka', cursive;
+      font-size: 1.3rem;
+      color: var(--gold);
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .nav-links a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-weight: 600;
-      margin-left: 1.5rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--sky); }
-
-    /* Hero Section */
-    .hero {
-      min-height: 80vh;
+    .header-controls {
       display: flex;
       align-items: center;
-      padding: 3rem 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-title {
-      font-family: var(--font-title);
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    .hero-title .t-gold { color: var(--star-gold); }
-    .hero-title .t-coral { color: var(--coral); }
-    .hero-title .t-sky { color: var(--sky); }
-
-    .hero-desc {
-      color: #94a3b8;
-      font-size: 1.15rem;
-      margin-bottom: 2rem;
-      max-width: 540px;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .btn {
+      background: var(--bg-panel);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      border: none;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--star-gold), var(--amber));
-      color: #111;
-      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.35);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(251, 191, 36, 0.5);
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateY(-2px);
-    }
-
-    /* Portada 3D del Libro */
-    .book-cover-wrap {
-      display: flex;
-      justify-content: center;
-      perspective: 1200px;
-    }
-
-    .book-cover {
-      width: 100%;
-      max-width: 360px;
-      background: linear-gradient(145deg, #181537, #0b1120);
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.25);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .book-cover:hover {
-      transform: rotateY(-8deg) rotateX(4deg) scale(1.02);
-    }
-
-    .book-values-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: 0.4rem;
-      margin-bottom: 2rem;
-      font-family: var(--font-title);
-      font-size: 0.8rem;
+      transition: all 0.2s ease;
     }
 
-    .b-tag {
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    /* Cuadrícula de Cuentos */
-    .section-header {
-      text-align: center;
-      margin: 5rem 0 2.5rem;
-    }
-
-    .section-header h2 {
-      font-family: var(--font-title);
-      font-size: 2.4rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header p {
-      color: #94a3b8;
-    }
-
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--sky);
       color: #000;
       border-color: var(--sky);
     }
 
-    .stories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 5rem;
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 1.5rem;
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* Layout Principal */
+    .workspace {
+      flex: 1;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .story-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--sky);
-      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.3);
-    }
-
-    .story-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .story-num {
-      font-family: var(--font-title);
-      color: var(--star-gold);
-      font-weight: 700;
-    }
-
-    .story-value-badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--sky);
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .story-title {
-      font-family: var(--font-title);
-      font-size: 1.3rem;
-      color: #fff;
-      margin-bottom: 0.6rem;
-    }
-
-    .story-summary {
-      font-size: 0.88rem;
-      color: #94a3b8;
-      line-height: 1.5;
-      margin-bottom: 1.2rem;
-      flex-grow: 1;
-    }
-
-    .story-read-link {
-      color: var(--star-gold);
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    /* Modal Libro 3D Flip */
-    .book-modal {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(5, 8, 15, 0.95);
-      backdrop-filter: blur(14px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .book-modal.active { display: flex; }
-
-    .book-viewport {
-      width: 100%;
-      max-width: 1000px;
-      height: 85vh;
-      background: #1e293b;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.9);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
       position: relative;
+      overflow: hidden;
     }
 
-    .book-toolbar {
-      padding: 0.8rem 1.5rem;
+    /* Cajón de Índice Lateral */
+    .drawer {
+      width: 320px;
       background: #0f172a;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      left: -320px;
+      top: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .drawer.open {
+      left: 0;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+    }
+
+    .drawer-header {
+      padding: 1rem 1.25rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-family: 'Fredoka', cursive;
+      font-size: 1.1rem;
+      color: var(--gold);
     }
 
-    .book-toolbar-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--star-gold);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem;
+      list-style: none;
     }
 
-    .book-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .t-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      padding: 0.4rem 0.8rem;
+    .toc-item {
+      padding: 0.6rem 0.8rem;
       border-radius: 8px;
       font-size: 0.85rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: background 0.2s;
-    }
-
-    .t-btn:hover { background: rgba(255, 255, 255, 0.2); }
-
-    .book-stage {
-      flex-grow: 1;
-      display: flex;
-      background: #2b1f1a;
-      padding: 1.5rem;
-      perspective: 2000px;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .book-spread {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--paper);
-      color: var(--paper-text);
-      border-radius: 12px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .book-page {
-      padding: 2.5rem 3rem;
-      overflow-y: auto;
-      font-family: var(--font-book);
-      font-size: 1.15rem;
-      line-height: 1.8;
-      position: relative;
-    }
-
-    .page-left {
-      border-right: 1px solid rgba(0, 0, 0, 0.1);
-      background: linear-gradient(to right, #f4eee1 0%, var(--paper) 15%);
-    }
-
-    .page-right {
-      background: linear-gradient(to left, #f4eee1 0%, var(--paper) 15%);
-    }
-
-    .book-page h2 {
-      font-family: var(--font-title);
-      font-size: 2rem;
-      color: #881337;
-      margin-bottom: 1.2rem;
-      line-height: 1.2;
-    }
-
-    .page-value-badge {
-      display: inline-block;
-      font-family: var(--font-ui);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #9a3412;
-      background: #ffedd5;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-
-    .dropcap::first-letter {
-      font-family: var(--font-title);
-      font-size: 3.5rem;
-      float: left;
-      line-height: 0.85;
-      padding-right: 0.5rem;
-      color: #9a3412;
-    }
-
-    .book-page p { margin-bottom: 1.2rem; }
-
-    .book-footer {
-      padding: 0.8rem 1.5rem;
-      background: #0f172a;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 0.25rem;
+      transition: background 0.2s;
     }
 
-    .page-nav-btn {
-      background: var(--bg-card);
+    .toc-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--sky);
+    }
+
+    .toc-item span.page-badge {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      background: rgba(255,255,255,0.1);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    /* Escenario del Libro (Doble Página) */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0b1120 100%);
+      position: relative;
+    }
+
+    .book-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 25px 60px -10px var(--book-shadow);
+      border-radius: 8px;
+      background: #111;
+      position: relative;
+      max-width: 95vw;
+      max-height: 82vh;
+      overflow: hidden;
+    }
+
+    /* Lomo central / Separador */
+    .book-container::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, 
+        rgba(0,0,0,0.3) 0%, 
+        rgba(0,0,0,0.6) 40%, 
+        rgba(255,255,255,0.1) 50%, 
+        rgba(0,0,0,0.6) 60%, 
+        rgba(0,0,0,0.3) 100%);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .book-page-canvas {
+      display: block;
+      background: #fff;
+      max-height: 82vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .page-left {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+      box-shadow: inset -15px 0 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .page-right {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      box-shadow: inset 15px 0 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Controles Flotantes Inferiores */
+    .footer-bar {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 0.5rem 1.2rem;
-      border-radius: 10px;
+    }
+
+    .page-indicator {
       font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-size: 0.9rem;
+      color: var(--gold);
     }
 
-    .page-nav-btn:hover:not(:disabled) {
-      background: var(--star-gold);
-      color: #000;
+    /* Animación de carga */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-desk);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      transition: opacity 0.4s ease;
     }
 
-    .page-nav-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
+    .spinner {
+      width: 45px;
+      height: 45px;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
     }
 
-    /* Animación de volteo de página */
-    .flipping-left {
-      animation: flipLeft 0.5s ease forwards;
-    }
-    .flipping-right {
-      animation: flipRight 0.5s ease forwards;
-    }
-
-    @keyframes flipRight {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      50% { transform: rotateY(-45deg); opacity: 0.5; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
-
-    @keyframes flipLeft {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      50% { transform: rotateY(45deg); opacity: 0.5; }
-      100% { transform: rotateY(0deg); opacity: 1; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* Responsive */
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-desc, .hero-btns { margin-left: auto; margin-right: auto; justify-content: center; }
-      .book-spread { grid-template-columns: 1fr; }
-      .page-right { display: none; }
-      .book-page { padding: 1.5rem; font-size: 1.05rem; }
+      .book-container::after { display: none; }
+      #canvas-right { display: none; }
+      .page-left { border-radius: 6px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="stars-bg"></div>
+  <!-- Overlay de Carga -->
+  <div class="loading-overlay" id="loader">
+    <div class="spinner"></div>
+    <p style="font-family: 'Fredoka', cursive; font-size: 1.2rem; color: var(--gold);">Abriendo el libro de cuentos...</p>
+    <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 0.3rem;">Cargando ilustraciones y páginas originales</p>
+  </div>
 
-  <div class="container">
-    <header>
-      <a href="#" class="brand">✨ Mis Cuentos Infantiles</a>
-      <nav class="nav-links">
-        <a href="#catalogo">Los 24 Cuentos</a>
-        <a href="#presentacion">Presentación</a>
-        <a href="#creditos">Créditos</a>
-      </nav>
-    </header>
-
-    <main>
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-grid">
-          <div>
-            <span style="color:var(--emerald); font-weight:700; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px;">Colección Pedagógica y Familiar</span>
-            <h1 class="hero-title">
-              Historias que <span class="t-gold">inspiran</span>, <span class="t-coral">educan</span> y <span class="t-sky">transforman</span>
-            </h1>
-            <p class="hero-desc">
-              Descubre la compilación completa de los 24 cuentos de Wilpia Camacaro de Rosales. Una obra clásica dedicada a inculcar valores eternos en el hogar y en la escuela.
-            </p>
-            <div class="hero-btns">
-              <button class="btn btn-gold" onclick="openBook(0)">📖 Abrir Libro Digital (Completo)</button>
-              <a href="#catalogo" class="btn btn-outline">Explorar Índice</a>
-            </div>
-          </div>
-
-          <div class="book-cover-wrap">
-            <div class="book-cover" onclick="openBook(0)">
-              <div class="book-values-tags">
-                <span class="b-tag" style="color:var(--coral);">Honestidad</span>
-                <span class="b-tag" style="color:var(--star-gold);">Gratitud</span>
-                <span class="b-tag" style="color:var(--sky);">Amor</span>
-                <span class="b-tag" style="color:var(--emerald);">Solidaridad</span>
-                <span class="b-tag" style="color:var(--amber);">Respeto</span>
-              </div>
-              <h2 style="font-family:var(--font-title); font-size:2.4rem; line-height:1.2; margin-bottom:0.5rem;">Mis Cuentos Infantiles</h2>
-              <p style="color:#94a3b8; font-size:1rem; margin-bottom:1.8rem;">Por Wilpia Camacaro de Rosales</p>
-              <div style="background:rgba(251,191,36,0.15); border:1px solid var(--star-gold); color:var(--star-gold); padding:0.4rem 1rem; border-radius:999px; font-weight:700; font-size:0.85rem; display:inline-block;">
-                Ediciones Miguel Camacaro
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Presentación Editorial -->
-      <section id="presentacion" style="margin: 3rem 0; background:var(--bg-card); padding:2.5rem; border-radius:20px; border:1px solid rgba(255,255,255,0.08);">
-        <div style="max-width:800px; margin:0 auto; text-align:center;">
-          <h3 style="font-family:var(--font-title); font-size:1.8rem; color:var(--star-gold); margin-bottom:1rem;">Presentación Editorial</h3>
-          <p style="font-style:italic; color:#cbd5e1; font-family:var(--font-book); font-size:1.1rem; line-height:1.8; margin-bottom:1.5rem;">
-            «El hombre tiene la imprescindible tarea de aprender con valores. Los padres y los maestros son pilares fundamentales en el aprendizaje de los niños... Con un lenguaje claro, sin palabras rebuscadas, la escritora en forma magistral refleja la cotidianidad de los valores, que están allí, y que son eternos.»
-          </p>
-          <p style="font-weight:700; color:var(--sky);">— Miguel Camacaro Pérez, Editor</p>
-        </div>
-      </section>
-
-      <!-- Catálogo de Cuentos -->
-      <section id="catalogo">
-        <div class="section-header">
-          <h2>Índice de los 24 Cuentos</h2>
-          <p>Selecciona cualquier cuento para abrir el libro interactivo en su página correspondiente.</p>
-        </div>
-
-        <div class="filter-bar" id="filter-bar">
-          <button class="filter-btn active" onclick="filterStories('all', this)">Todos los Valores (24)</button>
-          <button class="filter-btn" onclick="filterStories('Honestidad', this)">Honestidad</button>
-          <button class="filter-btn" onclick="filterStories('Solidaridad', this)">Solidaridad</button>
-          <button class="filter-btn" onclick="filterStories('Familia', this)">Familia y Respeto</button>
-          <button class="filter-btn" onclick="filterStories('Superación', this)">Superación y Salud</button>
-        </div>
-
-        <div class="stories-grid" id="stories-grid">
-          <!-- Inyectado dinámicamente -->
-        </div>
-      </section>
-    </main>
-
-    <!-- Modal Libro Digital Interactivo -->
-    <div class="book-modal" id="book-modal">
-      <div class="book-viewport">
-        <div class="book-toolbar">
-          <div class="book-toolbar-title" id="book-title-meta">
-            📖 <span>Cuento</span>
-          </div>
-          <div class="book-actions">
-            <button class="t-btn" onclick="toggleAudio()" id="btn-audio">🔊 Escuchar</button>
-            <button class="t-btn" onclick="adjustFontSize(1)">A+</button>
-            <button class="t-btn" onclick="adjustFontSize(-1)">A-</button>
-            <button class="t-btn" onclick="closeBook()">✕ Salir</button>
-          </div>
-        </div>
-
-        <div class="book-stage">
-          <div class="book-spread" id="book-spread">
-            <div class="book-page page-left" id="page-left">
-              <!-- Contenido Izquierdo -->
-            </div>
-            <div class="book-page page-right" id="page-right">
-              <!-- Contenido Derecho -->
-            </div>
-          </div>
-        </div>
-
-        <div class="book-footer">
-          <button class="page-nav-btn" id="btn-prev" onclick="prevPage()">◀ Página Anterior</button>
-          <div id="page-indicator" style="font-weight:700; color:#94a3b8; font-size:0.9rem;">1 de 24</div>
-          <button class="page-nav-btn" id="btn-next" onclick="nextPage()">Página Siguiente ▶</button>
-        </div>
-      </div>
+  <header>
+    <div class="brand">✨ Mis Cuentos Infantiles</div>
+    <div class="header-controls">
+      <button class="btn btn-gold" onclick="toggleTOC()">📑 Índice de Cuentos</button>
+      <button class="btn" onclick="zoomIn()">🔍 +</button>
+      <button class="btn" onclick="zoomOut()">🔍 -</button>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer id="creditos" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 3rem 0; text-align:center; color:#94a3b8; font-size:0.9rem;">
-      <p><strong>Mis Cuentos Infantiles</strong> — Autora: <strong>Wilpia Camacaro de Rosales</strong></p>
-      <p>Edición gráfica, revisión y publicación: <strong>Miguel Camacaro Pérez (MC Ediciones)</strong></p>
-      <p style="margin-top:0.8rem; font-size:0.8rem; opacity:0.7;">ISBN: 978-980-12-9308-8 • Depósito Legal: Nº LA2017000008 • Todos los derechos reservados.</p>
-    </footer>
+  <div class="workspace">
+    <!-- Índice Lateral -->
+    <aside class="drawer" id="drawer">
+      <div class="drawer-header">
+        <span>Índice General</span>
+        <button class="btn" style="padding: 0.2rem 0.5rem;" onclick="toggleTOC()">✕</button>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <!-- Generado por JS -->
+      </ul>
+    </aside>
+
+    <!-- Escenario de Lectura -->
+    <main class="stage">
+      <div class="book-container" id="book-container">
+        <canvas id="canvas-left" class="book-page-canvas page-left"></canvas>
+        <canvas id="canvas-right" class="book-page-canvas page-right"></canvas>
+      </div>
+
+      <div class="footer-bar">
+        <button class="btn" id="prev-btn" onclick="prevSpread()">◀ Anterior</button>
+        <div class="page-indicator" id="page-num">Págs. 1 - 2</div>
+        <button class="btn" id="next-btn" onclick="nextSpread()">Siguiente ▶</button>
+      </div>
+    </main>
   </div>
 
   <script>
-    // BASE DE DATOS COMPLETA CON LOS 24 CUENTOS ÍNTEGROS DEL LIBRO
-    const fullStories = [
-      {
-        id: 1,
-        title: "1. La pajarita Paulita",
-        category: "Honestidad",
-        value: "La Verdad y la Honestidad",
-        summary: "Paulita acostumbraba a mentirle a sus amigos hasta que una emergencia de salud le enseñó el costo del engaño.",
-        p1: `<span class="page-value-badge">Valor: La Honestidad</span><h2>La pajarita Paulita</h2><p class="dropcap">Érase una vez una pajarita llamada Paulita que acostumbraba a mentir frecuentemente. Una mañana se encontró con su amigo, el lorito Juan. Éste iba al juego de béisbol, que tanto le gustaba. De inmediato Paulita le dijo que regresara a su casa ya que su mamá lo necesitaba con urgencia.</p><p>Al llegar a su casa, Juan se dio cuenta que Paulita le había jugado otra broma. Su mamá le aseguró que en ningún momento lo había mandado a buscar.</p><p>Al día siguiente, el lorito Juan se topó con Paulita y le juró que nunca más le creería. La pajarita, sin sospechar lo que sucedería, soltó una carcajada y le dijo que él y su familia siempre le creerían.</p>`,
-        p2: `<p>Al regresar a su hogar, Paulita encontró a su abuelita muy enferma, por lo cual fue enviada a la casa de Juan en busca del médico. Paulita llegó presurosa a la casa de la familia de Juan y contó lo que pasaba, pero nadie creyó.</p><p>Por más que la pajarita insistía sobre la gravedad de su abuelita, la mamá del lorito cansada de sus constantes mentiras, prefirió dejar dormir a su agotado marido, el doctor Ramón, quien asistió el difícil parto de la conejita Jacinta, que le ocupó toda la noche y parte de la mañana.</p><p>Paulita regresó a su hogar sin haber cumplido con la misión encomendada. Al llegar allí todo era tristeza. Su abuelita había sido trasladada a la ciudad y no la vería durante un largo tiempo.</p><p>Paulita lloró desconsoladamente por la ausencia de su querida abuelita. Desde ese día, la pajarita Paulita nunca más mintió.</p>`
-      },
-      {
-        id: 2,
-        title: "2. El osito Daniel",
-        category: "Solidaridad",
-        value: "La Solidaridad",
-        summary: "Daniel tenía su cartuchera repleta de útiles escolares pero no los prestaba, hasta que un suceso cambió su actitud.",
-        p1: `<span class="page-value-badge">Valor: La Solidaridad</span><h2>El osito Daniel</h2><p class="dropcap">Érase una vez una familia de osos integrada por papá José, mamá Marina y su hijo el osito Daniel. Éste solía realizar sus tareas bajo la supervisión de su mamá. Él tenía una cartuchera repleta de colores, marcadores, varios lápices de grafito, sacapuntas y borradores.</p><p>Mamá Marina siempre le decía que si en alguna oportunidad algún compañero necesitaba algo, se lo prestara de inmediato. El osito la miraba, y sin decir nada continuaba haciendo sus deberes escolares.</p><p>En una ocasión cuando el osito Daniel presentaba una prueba de castellano, su compañero el venadito Manuel recordó que había dejado el borrador en la mesa de su casa. Éste le pidió al osito Daniel que le prestara uno, pero él le respondió que solo tenía el que estaba usando.</p>`,
-        p2: `<p>Al recibir la prueba corregida, el venadito Manuel empezó a llorar, pues la profesora le llamó la atención por su falta de pulcritud. Daniel no se conmovió con las lágrimas del avergonzado venadito.</p><p>Al siguiente día, cuando Daniel y su mamá se trasladaban a la escuela en un autobús, este comenzó a incendiarse repentinamente. En medio del caos todos se bajaron del transporte, y en cuestión de minutos, se quemó totalmente.</p><p>El asustado osito se dio cuenta que su morral se había quedado en el autobús, y al llegar a la escuela, contó lo que había sucedido. De inmediato el venadito Manuel se encargó de conseguirle con sus compañeros de clase un borrador, un lápiz y un sacapuntas. Igualmente le obsequió un cuaderno que le acababa de comprar su padre.</p><p>El gesto del venadito Manuel hizo reflexionar al osito Daniel, quien desde ese día se convirtió en un compañero solidario, dispuesto a ayudar a sus amigos en todo momento, sin pedir nada a cambio.</p>`
-      },
-      {
-        id: 3,
-        title: "3. La ovejita Elena",
-        category: "Familia",
-        value: "Obediencia y Protección Familiar",
-        summary: "Elena se apartó del rebaño y descubrió por qué siempre debemos confiar en la guía de la familia.",
-        p1: `<span class="page-value-badge">Valor: Prudencia y Familia</span><h2>La ovejita Elena</h2><p class="dropcap">Érase una vez una ovejita llamada Elena quien vivía con su madre Isabel, con su padre Rafael y con el resto del rebaño. Elena no entendía por qué debían seguir al señor Juan y a su perro José, pues en todo momento les indicaban el camino a seguir.</p><p>Un día, en un descuido de sus padres y del pastor, Elena se ocultó en un matorral y se quedó atrás. Comenzó a caminar y a disfrutar del paisaje.</p>`,
-        p2: `<p>De pronto observó en lo alto de la montaña a un lobo que la miraba con muy malas intenciones. La ovejita se asustó mucho, se sintió sola y desamparada.</p><p>En ese instante, vio a sus padres y al fiel perro José, quienes se habían regresado para buscarla. Todos corrieron hasta alejarse del lobo y alcanzaron al grupo que continuaba avanzando gracias a su guía, el señor Juan.</p><p>Desde ese día la ovejita Elena nunca más se separó de su rebaño y entendió que siempre contará con sus padres y sus amigos pastores, quienes en todo momento estarán dispuestos a guiarla por el camino correcto.</p>`
-      },
-      {
-        id: 4,
-        title: "4. El conejito Javier",
-        category: "Familia",
-        value: "Amor y Respeto a los Abuelos",
-        summary: "Javier contestaba de mala manera a su abuela, hasta que comprendió la ternura y cuidados que ellos merecen.",
-        p1: `<span class="page-value-badge">Valor: Respeto a los Mayores</span><h2>El conejito Javier</h2><p class="dropcap">Érase una vez un conejito llamado Javier quien acostumbraba a contestarle mal a su abuelita Carmen y en ocasiones, no le respondía cuando le preguntaba algo.</p><p>Cierto día Javier entró a la cocina a tomar agua. La abuela le dijo algo que ni siquiera escuchó, y salió rápidamente a seguir jugando con sus amigos. En ese momento llegó su tía María, quien había regresado a casa para buscar unos libros que necesitaba con urgencia. Al abrir la puerta, oyó que su mamá se quejaba. Se le acercó y se dio cuenta de que lloraba, decía que le dolía el pecho.</p>`,
-        p2: `<p>De inmediato la trasladaron al hospital. Los doctores les dijeron a los familiares que la vieja conejilla había sufrido un infarto. Javier lamentó no haber atendido al llamado de su abuelita. Afortunadamente, Carmen se recuperó al poco tiempo y regresó a su hogar.</p><p>Desde ese día Javier conversa constantemente con su abuelita y le pregunta cómo se siente. La anciana coneja no deja de sonreír y acariciarle el rostro. Está feliz por el cambio de su adorado nieto. Él la abraza muy fuerte y le recuerda siempre lo mucho que la quiere.</p><p>Javier entendió que debemos tratar a nuestros abuelitos con amor, respeto y consideración.</p>`
-      },
-      {
-        id: 5,
-        title: "5. El gatito Gabriel",
-        category: "Familia",
-        value: "Consideración y Orden",
-        summary: "Gabriel era sumamente desordenado hasta que reconoció el arduo esfuerzo de su madre trabajadora.",
-        p1: `<span class="page-value-badge">Valor: Cooperación en el Hogar</span><h2>El gatito Gabriel</h2><p class="dropcap">Érase una vez un gatito llamado Gabriel quien convivía con su mamá Carmen. Esta limpiaba, lavaba y planchaba en casas de familia porque su esposo Jesús había muerto.</p><p>Gabriel era muy desordenado. Su cuarto era un desastre: libros en la cama, ropa sucia en el piso, zapatos por todos lados... La agotada gata Carmen tenía que recoger todo. Gabriel había acordado con sus amigos ir a jugar fútbol el día sábado.</p>`,
-        p2: `<p>Esa mañana se levantó, le extrañó no ver a su mamá en la cocina preparando el desayuno. Fue hasta su habitación y la encontró acostada. Su cansada mamá le decía que le dolía todo el cuerpo. Gabriel salió en búsqueda de una taza de leche. Ella se la tomó y logró dormirse.</p><p>El gatito Gabriel al darse cuenta del cansancio de su querida madre, se dedicó a arreglar su habitación, colocó los libros en el escritorio, los zapatos en el clóset, la ropa sucia en la cesta y cambió las sábanas de su cama. Prefirió no ir al juego para hacerle compañía a su mamá. Desde ese día el gatito Gabriel mantiene su cuarto ordenado, para que su mamá pueda descansar al llegar del trabajo.</p>`
-      },
-      {
-        id: 6,
-        title: "6. El lobito Leonardo",
-        category: "Solidaridad",
-        value: "Generosidad y Desprendimiento",
-        summary: "Un viaje a la montaña enseñó a Leonardo que dar con el corazón vale más que acumular posesiones.",
-        p1: `<span class="page-value-badge">Valor: Generosidad</span><h2>El lobito Leonardo</h2><p class="dropcap">Érase una vez un lobito llamado Leonardo, quien era hijo único y muy buen estudiante. Leonardo tenía muchos juguetes y un clóset repleto de ropa. Algunas camisas y ciertos pantalones le quedaban pequeños. Su mamá Luisa, le dijo que se los regalaría a los hijos de la loba Mariana, pero él le contestó que aún los usaba.</p><p>Cierto día, Leonardo salió de vacaciones, con su papá José y su mamá Luisa, para un pueblito que quedaba en la montaña. En el camino, en plena subida, el carro se apagó. Todos se bajaron rápidamente del automóvil, el cual rodó por un barranco y quedó inservible.</p>`,
-        p2: `<p>Caminaron un poco y comenzó a llover. Fue entonces cuando vieron una humilde casita. Allí vivía otra familia de lobos integrada por papá Antonio, mamá Teresa y dos lobitos menores que Leonardo. De inmediato, les dieron leche caliente y ropa para dormir. Los lobitos jugaron con Leonardo hasta que los venció el sueño.</p><p>Por la mañana desayunaron y salieron a esperar el bus, agradeciendo a la familia por las atenciones. Leonardo quedó maravillado por la amabilidad desinteresada de esta familia. Desde ese día, Leonardo y su familia visitan con frecuencia a sus nuevos amigos y les llevan comida, ropa, zapatos y juguetes.</p>`
-      },
-      {
-        id: 7,
-        title: "7. La ardillita Liliana",
-        category: "Solidaridad",
-        value: "Responsabilidad y Trabajo en Equipo",
-        summary: "Liliana escondía las semillas que debía recolectar para la familia, aprendiendo una lección inolvidable tras la tormenta.",
-        p1: `<span class="page-value-badge">Valor: Responsabilidad</span><h2>La ardillita Liliana</h2><p class="dropcap">Érase una vez una ardillita llamada Liliana que convivía con su papá Luis, mamá Ana y sus dos hermanitas, Andrea y Valentina. Su casa estaba ubicada en lo alto de un árbol. Todos los días bajaban a buscar semillas para alimentarse y para guardar en la despensa.</p><p>Sus padres y hermanitas reunían muchas semillas, pero Liliana siempre se tardaba en regresar. La traviesa ardillita decía que se entretenía mirando el río, cuando en realidad lo que hacía era enterrar las semillas para ella sola.</p>`,
-        p2: `<p>Un día comenzó a llover muy fuerte y la tempestad se prolongó por varios días. Se consumieron todas las reservas familiares de alimentos. Cuando escampó, bajaron hambrientos. Liliana corrió a su escondite y no encontró nada: el agua había arrasado con todo.</p><p>Caminaron un largo trecho para encontrar comida. La situación vivida hizo reflexionar a la ardillita Liliana. Nunca más enterró semillas; ahora colabora afanosamente en la recolección para que la despensa familiar siempre esté repleta.</p>`
-      },
-      {
-        id: 8,
-        title: "8. La tortuguita Camila",
-        category: "Solidaridad",
-        value: "Empatía, Amistad e Inclusión",
-        summary: "Los amigos de Camila comprendieron la importancia de adaptarse para que nadie se quede atrás en los paseos.",
-        p1: `<span class="page-value-badge">Valor: La Amistad e Inclusión</span><h2>La tortuguita Camila</h2><p class="dropcap">Érase una vez una tortuguita llamada Camila quien acostumbraba a ir de paseo los sábados con el venadito José, el conejito Manuel y el gatito Andrés. La lenta tortuguita siempre se quedaba atrás. Cuando llegaba al sitio acordado, ya habían merendado. Ella comía en silencio y los veía jugar.</p><p>Cierto día, el gatito Andrés escuchó sin querer una confesión que Camila le hacía a su mamá Lourdes, llorando porque no podía seguir el paso del grupo ni disfrutar de las anécdotas.</p>`,
-        p2: `<p>Andrés fue de inmediato a contarles a José y a Manuel lo que había escuchado. Todos reflexionaron sobre lo injustos que habían sido. Decidieron que era hora de demostrarle que su compañía era muy importante.</p><p>Desde ese día, realizan el paseo en autobús. Camila no deja de reír con las ocurrencias de sus amigos y se anima a recitar lindas poesías. La tortuguita Camila está feliz y todos entendieron el verdadero valor de la amistad.</p>`
-      },
-      {
-        id: 9,
-        title: "9. El pollito Elías",
-        category: "Solidaridad",
-        value: "Compañerismo y Ayuda Mutua",
-        summary: "Elías se burlaba de las fallas ajenas hasta que la generosidad de un compañero le mostró el camino de la humildad.",
-        p1: `<span class="page-value-badge">Valor: Compañerismo</span><h2>El pollito Elías</h2><p class="dropcap">Érase una vez un pollito llamado Elías quien se burlaba del lorito José cuando éste pasaba a la pizarra y no lograba resolver el ejercicio de matemáticas. El apenado lorito se sentaba y Elías continuaba riéndose.</p><p>El pollito era muy bueno en matemáticas, pero tenía muy mala ortografía en castellano, materia donde el lorito se destacaba.</p>`,
-        p2: `<p>Cierto día, la profesora mandó a Elías a repetir su trabajo por mala ortografía. Todos se rieron de él, menos el lorito José, quien se le acercó y lo invitó a su casa para estudiar juntos ambas materias.</p><p>La actitud del lorito hizo reflexionar al pollito. Desde ese día siempre estudian juntos: Elías mejoró su ortografía y José obtiene excelentes notas en matemáticas. El pollito entendió el verdadero sentido de la ayuda mutua.</p>`
-      },
-      {
-        id: 10,
-        title: "10. La lorita Isabella",
-        category: "Superación",
-        value: "Paciencia y Respeto a las Diferencias",
-        summary: "Isabella aprendió que cada ser posee ritmos y talentos distintos y que la verdadera enseñanza requiere paciencia.",
-        p1: `<span class="page-value-badge">Valor: La Paciencia</span><h2>La lorita Isabella</h2><p class="dropcap">Érase una vez una lorita llamada Isabella quien jugaba en las tardes con sus amigas Inés, Claudia y María. Isabella hablaba muy claro y le encantaba jugar a ser maestra. Un día organizó un salón y les asignó tareas a sus amiguitas.</p><p>Al final, Isabella se molestó porque no todas lograron terminar al mismo tiempo. Su mamá Micel, quien es educadora, le explicó que el maestro debe tener paciencia porque todos los alumnos tienen tiempos diferentes.</p>`,
-        p2: `<p>Una mañana en educación física, la profesora ordenó correr siete vueltas a la cancha. Inés llegó primero, seguida de María, Isabella en tercer lugar y Claudia de cuarta.</p><p>Ese día la lorita entendió que su mamá tenía razón: no todos somos iguales en todo. Isabella se sintió muy orgullosa de su madre, quien siempre orienta con amor y paciencia a sus alumnos.</p>`
-      },
-      {
-        id: 11,
-        title: "11. La mariposita Andrea",
-        category: "Superación",
-        value: "Responsabilidad y Cumplimiento",
-        summary: "Andrea postergaba sus tareas escolares por pasear, hasta que descubrió la satisfacción del deber cumplido.",
-        p1: `<span class="page-value-badge">Valor: La Responsabilidad</span><h2>La mariposita Andrea</h2><p class="dropcap">Érase una vez una linda mariposita llamada Andrea, quien disfrutaba volar por el jardín. Su mamá Lauren la llevaba a la escuela en la mañana y trabajaba en la tarde. Andrea debía hacer sus tareas con su abuelita, pero salía a pasear y dejaba los deberes para tarde en la noche.</p><p>En vista de esto, su mamá la inscribió en tareas dirigidas, quitándole tiempo para sus paseos favoritos.</p>`,
-        p2: `<p>Andrea añoraba pasear y se comprometió solemnemente a hacer sus deberes al llegar a casa. Su mamá le dio la oportunidad y la mariposita cumplió al pie de la letra.</p><p>Andrea mejoró notablemente sus calificaciones y pudo volver a pasear y a disfrutar momentos felices junto a su madre al final del día.</p>`
-      },
-      {
-        id: 12,
-        title: "12. El Tigrito Samuel",
-        category: "Familia",
-        value: "Obediencia y Protección Fraternal",
-        summary: "Samuel desobedeció jugando lejos con sus hermanitos menores, comprendiendo la importancia de cuidarlos.",
-        p1: `<span class="page-value-badge">Valor: Cuidado Fraternal</span><h2>El Tigrito Samuel</h2><p class="dropcap">Érase una vez un tigrito llamado Samuel quien tenía dos hermanitos: Robert y David. Quedaban al cuidado de su tía Cristina mientras sus padres salían a cazar comida.</p><p>Cierto día la tía se sintió mareada y les pidió que no se alejaran. Samuel desobedeció e invitó a sus hermanitos a correr, perdiéndolos de vista tras distraerse.</p>`,
-        p2: `<p>Tras horas de angustia y búsqueda por todo el bosque, encontraron a los hermanitos sanos y salvos en casa de una vecina que los había cobijado.</p><p>Samuel lloró de arrepentimiento y entendió para siempre que debemos ser obedientes y proteger con esmero a nuestros hermanitos.</p>`
-      },
-      {
-        id: 13,
-        title: "13. La hormiguita Gissel",
-        category: "Superación",
-        value: "Salud, Descanso y Equilibrio",
-        summary: "Gissel trabajaba sin parar descuidando su salud, hasta que aprendió la necesidad del descanso y las vacaciones.",
-        p1: `<span class="page-value-badge">Valor: El Equilibrio y Descanso</span><h2>La hormiguita Gissel</h2><p class="dropcap">Érase una vez una hormiguita llamada Gissel, quien actuaba con gran responsabilidad en su trabajo y lideraba con esmero a su equipo. Sin embargo, no tenía horarios y llegaba exhausta a casa sin comer.</p><p>Un día el agotamiento la venció y sufrió un desmayo en plena jornada laboral.</p>`,
-        p2: `<p>El médico le ordenó reposo obligatorio. Gissel tomó vacaciones, descansó, compartió con su familia y paseó con sus sobrinitos.</p><p>Al reincorporarse con energía renovada, comprendió que nuestro cuerpo necesita descanso y que las vacaciones familiares son esenciales para vivir bien.</p>`
-      },
-      {
-        id: 14,
-        title: "14. El monito Jorge",
-        category: "Familia",
-        value: "Amor y Gratitud a los Cuidadores",
-        summary: "Una travesura de Jorge lastimó a su querida nana, despertando en él un profundo sentimiento de gratitud y cariño.",
-        p1: `<span class="page-value-badge">Valor: Gratitud</span><h2>El monito Jorge</h2><p class="dropcap">Érase una vez un monito llamado Jorge, quien era muy inquieto. Quedaba al cuidado de su nana Carmen mientras su mamá Alejandra trabajaba.</p><p>El travieso monito comió un cambur y tiró las conchas al suelo. Carmen resbaló con ellas y cayó fuertemente al piso.</p>`,
-        p2: `<p>Jorge corrió asustado a pedir ayuda médica. Afortunadamente no hubo fracturas, pero Carmen requirió reposo. Jorge se dedicó a cuidarla, llevarle frutas y consentirla.</p><p>El monito Jorge entendió la importancia del amor y consideración que merecen nuestras nanas que con tanto cariño nos cuidan.</p>`
-      },
-      {
-        id: 15,
-        title: "15. El elefantito Armando",
-        category: "Superación",
-        value: "Autoestima y Talentos Propios",
-        summary: "Armando se sentía triste por no ser rápido corriendo, hasta que descubrió su increíble fortaleza física.",
-        p1: `<span class="page-value-badge">Valor: Autoestima</span><h2>El elefantito Armando</h2><p class="dropcap">Érase una vez un elefantito llamado Armando, grande y robusto. Jugaba con sus amigos al río pero siempre se quedaba atrás en las carreras, sintiéndose afligido.</p><p>Su maestra le explicó que cada quien posee limitaciones en ciertas cosas pero grandes talentos en otras.</p>`,
-        p2: `<p>Para demostrárselo, la docente organizó una competencia de fuerza arrastrando pesados troncos, donde Armando resultó el indiscutible ganador.</p><p>Armando lució orgulloso su medalla, comprendiendo que todos poseemos habilidades valiosas que nos hacen únicos.</p>`
-      },
-      {
-        id: 16,
-        title: "16. El venadito Isaías",
-        category: "Solidaridad",
-        value: "Honestidad en el Estudio y Esfuerzo",
-        summary: "José Luis siempre se copiaba de Isaías, hasta que debió investigar por sí mismo y descubrió su propio potencial.",
-        p1: `<span class="page-value-badge">Valor: Esfuerzo Propio</span><h2>El venadito Isaías</h2><p class="dropcap">Érase una vez un venadito llamado Isaías que hacía las tareas con su vecino José Luis; pero en realidad Isaías las hacía todas y su amigo solo se las copiaba.</p><p>Un día Isaías enfermó con dolor de cabeza y tuvo que acostarse a descansar temprano.</p>`,
-        p2: `<p>José Luis tuvo que investigar y hacer la tarea solo. Al despertar Isaías, se llevó la sorpresa de ver todo terminado con gran calidad.</p><p>Desde ese día ambos investigan juntos por igual, compartiendo luego las ricas meriendas de la abuela Irene.</p>`
-      },
-      {
-        id: 17,
-        title: "17. La ranita Valentina",
-        category: "Familia",
-        value: "Cooperación y Cumplimiento de Reglas",
-        summary: "Valentina no colaboraba con los quehaceres de la casa durante sus vacaciones, aprendiendo el valor del esfuerzo compartido.",
-        p1: `<span class="page-value-badge">Valor: Cooperación Familiar</span><h2>La ranita Valentina</h2><p class="dropcap">Érase una vez una ranita llamada Valentina que vivía con sus padres a la orilla de un riachuelo. En vacaciones, su tía Gladys iba a cocinar y limpiar. Valentina se negaba a ayudar y se marchaba a jugar.</p><p>Al pedir que la llevaran al circo, su madre le indicó que los premios requieren responsabilidad previa.</p>`,
-        p2: `<p>Valentina reflexionó y se convirtió en la ayudante más eficiente de su tía. Sus padres no solo la llevaron al circo sino que compartieron hermosos momentos familiares.</p><p>Valentina comprendió que todo esfuerzo honesto y cooperativo tiene su recompensa.</p>`
-      },
-      {
-        id: 18,
-        title: "18. El canarito Miguel Andrés",
-        category: "Superación",
-        value: "El Valor Supremo de la Libertad",
-        summary: "Miguel Andrés cayó en una jaula por desobediente, descubriendo que la libertad es el tesoro más preciado de la vida.",
-        p1: `<span class="page-value-badge">Valor: La Libertad</span><h2>El canarito Miguel Andrés</h2><p class="dropcap">Érase una vez un canarito llamado Miguel Andrés quien vivía en un frondoso árbol con sus padres y hermano. Acostumbraba a acercarse a una fuente pese a las advertencias de peligro de jaulas.</p><p>Un día no obedeció y fue atrapado por el dueño de una casa.</p>`,
-        p2: `<p>Cierto día el dueño se quedó accidentalmente encerrado en una habitación desesperado, hasta que logró salir. Comprendiendo en carne propia la angustia del encierro, fue al jardín y abrió todas las jaulas.</p><p>El canarito libre y su familia volvieron cada tarde a cantar al jardín, entendiendo que la libertad no tiene precio.</p>`
-      },
-      {
-        id: 19,
-        title: "19. La abejita María Laura",
-        category: "Superación",
-        value: "Nutrición y Cuidado de la Salud",
-        summary: "María Laura se dormía en clase por no alimentarse sanamente, aprendiendo a nutrirse para triunfar en el deporte.",
-        p1: `<span class="page-value-badge">Valor: La Salud y Buena Nutrición</span><h2>La abejita María Laura</h2><p class="dropcap">Érase una vez una abejita llamada María Laura, excelente estudiante pero que no se alimentaba bien y se dormía en clases por anemia.</p><p>El médico le explicó la vital importancia de comer alimentos saludables y tomar sus vitaminas.</p>`,
-        p2: `<p>María Laura cumplió al pie de la letra las indicaciones con el sueño de competir en la carrera escolar.</p><p>Tras recuperar sus fuerzas, compitió y ganó el maratón del colegio, demostrando que alimentarse bien nos hace sanos y fuertes.</p>`
-      },
-      {
-        id: 20,
-        title: "20. El leoncito Diego Alejandro",
-        category: "Familia",
-        value: "Empatía y Consideración a los Padres",
-        summary: "Diego Alejandro comprendió el cansancio de su padre tras las jornadas laborales, brindándole afecto y reposo.",
-        p1: `<span class="page-value-badge">Valor: Consideración Familiar</span><h2>El leoncito Diego Alejandro</h2><p class="dropcap">Érase una vez un leoncito llamado Diego Alejandro a quien le encantaba jugar fútbol sin descanso con su papá cuando éste regresaba del trabajo.</p><p>Un día, al estar él mismo agotado por educación física, comprendió lo que sentía su papá tras trabajar todo el día.</p>`,
-        p2: `<p>Desde ese día, espera con paciencia la iniciativa de su padre y lo recibe con pantuflas, masajes y abrazos reconfortantes.</p><p>Diego Alejandro aprendió a ser considerado con el descanso que merecen sus padres.</p>`
-      },
-      {
-        id: 21,
-        title: "21. El caballo Capitán",
-        category: "Solidaridad",
-        value: "Nobleza, Humildad y Generosidad",
-        summary: "Capitán cedió voluntariamente el primer lugar de la cabalgata a sus compañeros sin buscar reconocimientos.",
-        p1: `<span class="page-value-badge">Valor: Nobleza y Humildad</span><h2>El caballo Capitán</h2><p class="dropcap">Capitán era un hermoso caballo que siempre lideraba con orgullo las cabalgatas. Al enterarse de que sus compañeros deseaban encabezar el recorrido, tramó un plan generoso.</p><p>Fingió desgano al alimentarse justo antes de partir para que el veterinario le sugiriera no ir al frente.</p>`,
-        p2: `<p>Sus compañeros disfrutaron felices liderando la marcha. Capitán, sonriente, compartió la alegría de sus amigos.</p><p>Capitán demostró que la verdadera nobleza consiste en alegrarse por el éxito de los demás.</p>`
-      },
-      {
-        id: 22,
-        title: "22. El cardenalito Rafa",
-        category: "Honestidad",
-        value: "Protección y Conservación de la Naturaleza",
-        summary: "Una hermosa historia sobre el respeto a la fauna silvestre y el compromiso colectivo de evitar la extinción del cardenalito.",
-        p1: `<span class="page-value-badge">Valor: Conservación Ecológica</span><h2>El cardenalito Rafa</h2><p class="dropcap">Esta es la historia de un joven cardenalito llamado Rafa de hermoso plumaje rojo vivo que vivía en lo alto de un cují junto a su familia y su novia Yeili.</p><p>Un día cayó en una trampa de frutos y fue llevado a una jaula por un cazador que pretendía comercializarlo.</p>`,
-        p2: `<p>La esposa del cazador, tras leer sobre el grave peligro de extinción del cardenalito, convenció a su esposo de liberarlo inmediatamente.</p><p>Rafa regresó con los suyos y formó un hogar libre. El cazador eliminó las jaulas y comprendió que debemos defender la naturaleza silvestre.</p>`
-      },
-      {
-        id: 23,
-        title: "23. La conejita Beatriz Saraí",
-        category: "Familia",
-        value: "Gratitud, Amor y Respeto en el Hogar",
-        summary: "Beatriz Saraí inspiró con su conducta amorosa a una vecina para transformar la convivencia en su propio hogar.",
-        p1: `<span class="page-value-badge">Valor: Armonía Familiar</span><h2>La conejita Beatriz Saraí</h2><p class="dropcap">Érase una vez una conejita llamada Beatriz Saraí, colaboradora y respetuosa. Un día vio a su vecina Magaly contestarle con enojo a su madre y la invitó a pasar una tarde en su casa.</p><p>Magaly quedó maravillada al presenciar la ternura, el orden y el cariño con que Beatriz trataba a sus padres.</p>`,
-        p2: `<p>Al despedirse, Beatriz abrazó a sus padres diciéndoles cuánto los amaba y agradeciendo a Dios por su hogar.</p><p>Magaly aprendió una lección para toda la vida: el respeto y el cariño mutuo son la base de la felicidad familiar.</p>`
-      },
-      {
-        id: 24,
-        title: "24. La venadita Samantha Victoria",
-        category: "Familia",
-        value: "Prudencia, Madurez y Cuidado de los Demás",
-        summary: "Samantha superó un gran susto en el río y se convirtió en la guía más protectora y responsable de sus amiguitas.",
-        p1: `<span class="page-value-badge">Valor: Prudencia y Madurez</span><h2>La venadita Samantha Victoria</h2><p class="dropcap">Esta es la historia de Samantha Victoria, quien vivía en un hermoso bosque. En un paseo familiar bajó sola al río y se encontró cerca de una leona.</p><p>Recordando los consejos de su mamá, se ocultó en silencio hasta ponerse a salvo y volver con los suyos.</p>`,
-        p2: `<p>Agradecida por la protección familiar, Samantha maduró profundamente.</p><p>Desde aquel día, es ella quien guía y aconseja a sus amiguitas diciéndoles con ternura: «Ya saben, nunca se separen de los mayores».</p>`
-      }
+    // Configuración del worker de PDF.js
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // RUTA DEL ARCHIVO PDF (Mismo directorio en GitHub Pages)
+    const url = 'Nuevaversionlibro_Compressed.pdf';
+
+    // Índice de los 24 Cuentos con sus números exactos de página en el PDF
+    const indexTable = [
+      { num: 1, title: "La pajarita Paulita", page: 13 },
+      { num: 2, title: "El osito Daniel", page: 16 },
+      { num: 3, title: "La ovejita Elena", page: 19 },
+      { num: 4, title: "El conejito Javier", page: 21 },
+      { num: 5, title: "El gatito Gabriel", page: 23 },
+      { num: 6, title: "El lobito Leonardo", page: 26 },
+      { num: 7, title: "La ardillita Liliana", page: 29 },
+      { num: 8, title: "La tortuguita Camila", page: 31 },
+      { num: 9, title: "El pollito Elías", page: 34 },
+      { num: 10, title: "La lorita Isabella", page: 36 },
+      { num: 11, title: "La mariposita Andrea", page: 38 },
+      { num: 12, title: "El Tigrito Samuel", page: 41 },
+      { num: 13, title: "La hormiguita Gissel", page: 44 },
+      { num: 14, title: "El monito Jorge", page: 47 },
+      { num: 15, title: "El elefantito Armando", page: 50 },
+      { num: 16, title: "El venadito Isaías", page: 52 },
+      { num: 17, title: "La ranita Valentina", page: 54 },
+      { num: 18, title: "El canarito Miguel Andrés", page: 57 },
+      { num: 19, title: "La abejita María Laura", page: 60 },
+      { num: 20, title: "El leoncito Diego Alejandro", page: 63 },
+      { num: 21, title: "El caballo Capitán", page: 65 },
+      { num: 22, title: "El cardenalito Rafa", page: 68 },
+      { num: 23, title: "La conejita Beatriz Saraí", page: 72 },
+      { num: 24, title: "La venadita Samantha Victoria", page: 76 }
     ];
 
-    let currentStoryIdx = 0;
-    let baseFontSize = 1.15;
-    let isSpeaking = false;
-    let speechSynth = window.speechSynthesis;
+    let pdfDoc = null;
+    let currentLeftPage = 1;
+    let scale = 1.3;
+    let isRendering = false;
 
-    // Renderizar Catálogo
-    function renderCatalog(items) {
-      const grid = document.getElementById('stories-grid');
-      grid.innerHTML = '';
-      items.forEach(story => {
-        const card = document.createElement('div');
-        card.className = 'story-card';
-        card.onclick = () => openBook(story.id - 1);
-        card.innerHTML = `
-          <div>
-            <div class="story-meta">
-              <span class="story-num">Cuento #${story.id}</span>
-              <span class="story-value-badge">${story.category}</span>
-            </div>
-            <h3 class="story-title">${story.title.split('. ')[1]}</h3>
-            <p class="story-summary">${story.summary}</p>
-          </div>
-          <div class="story-read-link">Abrir en el libro ➔</div>
-        `;
-        grid.appendChild(card);
+    // Poblar el menú del índice
+    const tocList = document.getElementById('toc-list');
+    indexTable.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'toc-item';
+      li.innerHTML = `<span><strong>${item.num}.</strong> ${item.title}</span><span class="page-badge">pág. ${item.page}</span>`;
+      li.onclick = () => {
+        goToPage(item.page);
+        toggleTOC();
+      };
+      tocList.appendChild(li);
+    });
+
+    // Cargar Documento PDF
+    pdfjsLib.getDocument(url).promise.then(pdf => {
+      pdfDoc = pdf;
+      document.getElementById('loader').style.opacity = '0';
+      setTimeout(() => document.getElementById('loader').style.display = 'none', 400);
+      renderSpread(currentLeftPage);
+    }).catch(err => {
+      console.error("Error al cargar el PDF:", err);
+      document.getElementById('loader').innerHTML = `
+        <p style="color:var(--coral); font-weight:700;">No se pudo cargar el archivo PDF.</p>
+        <p style="font-size:0.85rem; margin-top:0.5rem;">Asegúrate de que <strong>Nuevaversionlibro_Compressed.pdf</strong> esté en el mismo directorio del repositorio.</p>
+      `;
+    });
+
+    // Renderizar página individual en un Canvas
+    function renderPage(pageNum, canvasId) {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+
+        if (pageNum > pdfDoc.numPages) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+          resolve();
+          return;
+        }
+
+        canvas.style.display = 'block';
+        pdfDoc.getPage(pageNum).then(page => {
+          const viewport = page.getViewport({ scale: scale });
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          const renderContext = {
+            canvasContext: ctx,
+            viewport: viewport
+          };
+          page.render(renderContext).promise.then(() => resolve());
+        });
       });
     }
 
-    // Filtrar Cuentos
-    function filterStories(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (cat === 'all') {
-        renderCatalog(fullStories);
-      } else {
-        const filtered = fullStories.filter(s => s.category === cat || s.value.includes(cat));
-        renderCatalog(filtered);
+    // Renderizar pliego (Doble Página)
+    function renderSpread(leftPageNum) {
+      isRendering = true;
+      const isMobile = window.innerWidth <= 900;
+      
+      const p1 = renderPage(leftPageNum, 'canvas-left');
+      const p2 = !isMobile ? renderPage(leftPageNum + 1, 'canvas-right') : Promise.resolve();
+
+      Promise.all([p1, p2]).then(() => {
+        isRendering = false;
+        const rightPageNum = isMobile ? leftPageNum : Math.min(leftPageNum + 1, pdfDoc.numPages);
+        document.getElementById('page-num').innerText = isMobile 
+          ? `Pág. ${leftPageNum} de ${pdfDoc.numPages}` 
+          : `Págs. ${leftPageNum} - ${rightPageNum} de ${pdfDoc.numPages}`;
+
+        document.getElementById('prev-btn').disabled = leftPageNum <= 1;
+        document.getElementById('next-btn').disabled = isMobile 
+          ? leftPageNum >= pdfDoc.numPages 
+          : leftPageNum + 1 >= pdfDoc.numPages;
+      });
+    }
+
+    function nextSpread() {
+      if (isRendering) return;
+      const step = window.innerWidth <= 900 ? 1 : 2;
+      if (currentLeftPage + step <= pdfDoc.numPages) {
+        currentLeftPage += step;
+        renderSpread(currentLeftPage);
       }
     }
 
-    // Abrir Libro
-    function openBook(idx) {
-      currentStoryIdx = idx;
-      updateBookPage();
-      document.getElementById('book-modal').classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // Cerrar Libro
-    function closeBook() {
-      if (speechSynth.speaking) speechSynth.cancel();
-      document.getElementById('book-modal').classList.remove('active');
-      document.body.style.overflow = 'auto';
-    }
-
-    // Actualizar Páginas
-    function updateBookPage(animationClass = '') {
-      const story = fullStories[currentStoryIdx];
-      const leftPage = document.getElementById('page-left');
-      const rightPage = document.getElementById('page-right');
-      const spread = document.getElementById('book-spread');
-
-      if (animationClass) {
-        spread.className = 'book-spread ' + animationClass;
-        setTimeout(() => { spread.className = 'book-spread'; }, 500);
-      }
-
-      leftPage.innerHTML = story.p1;
-      rightPage.innerHTML = story.p2;
-
-      document.getElementById('book-title-meta').innerHTML = `📖 <span>${story.title}</span>`;
-      document.getElementById('page-indicator').innerText = `${currentStoryIdx + 1} de ${fullStories.length}`;
-
-      document.getElementById('btn-prev').disabled = currentStoryIdx === 0;
-      document.getElementById('btn-next').disabled = currentStoryIdx === fullStories.length - 1;
-
-      if (speechSynth.speaking) {
-        speechSynth.cancel();
-        document.getElementById('btn-audio').innerHTML = '🔊 Escuchar';
-        isSpeaking = false;
+    function prevSpread() {
+      if (isRendering) return;
+      const step = window.innerWidth <= 900 ? 1 : 2;
+      if (currentLeftPage - step >= 1) {
+        currentLeftPage -= step;
+        renderSpread(currentLeftPage);
+      } else if (currentLeftPage > 1) {
+        currentLeftPage = 1;
+        renderSpread(currentLeftPage);
       }
     }
 
-    function nextPage() {
-      if (currentStoryIdx < fullStories.length - 1) {
-        currentStoryIdx++;
-        updateBookPage('flipping-right');
+    function goToPage(page) {
+      const isMobile = window.innerWidth <= 900;
+      currentLeftPage = isMobile ? page : (page % 2 === 0 ? page - 1 : page);
+      renderSpread(currentLeftPage);
+    }
+
+    function toggleTOC() {
+      document.getElementById('drawer').classList.toggle('open');
+    }
+
+    function zoomIn() {
+      scale += 0.15;
+      renderSpread(currentLeftPage);
+    }
+
+    function zoomOut() {
+      if (scale > 0.8) {
+        scale -= 0.15;
+        renderSpread(currentLeftPage);
       }
     }
 
-    function prevPage() {
-      if (currentStoryIdx > 0) {
-        currentStoryIdx--;
-        updateBookPage('flipping-left');
-      }
-    }
-
-    function adjustFontSize(delta) {
-      baseFontSize += delta * 0.1;
-      if (baseFontSize < 0.9) baseFontSize = 0.9;
-      if (baseFontSize > 1.6) baseFontSize = 1.6;
-      document.getElementById('page-left').style.fontSize = `${baseFontSize}rem`;
-      document.getElementById('page-right').style.fontSize = `${baseFontSize}rem`;
-    }
-
-    // Lectura en voz alta
-    function toggleAudio() {
-      const btn = document.getElementById('btn-audio');
-      if (speechSynth.speaking) {
-        speechSynth.cancel();
-        btn.innerHTML = '🔊 Escuchar';
-        isSpeaking = false;
-      } else {
-        const story = fullStories[currentStoryIdx];
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = story.p1 + ' ' + story.p2;
-        const textToRead = tempDiv.textContent || tempDiv.innerText || '';
-
-        const utterThis = new SpeechSynthesisUtterance(textToRead);
-        utterThis.lang = 'es-ES';
-        utterThis.rate = 0.95;
-        utterThis.onend = () => { btn.innerHTML = '🔊 Escuchar'; isSpeaking = false; };
-        speechSynth.speak(utterThis);
-        btn.innerHTML = '⏹ Pausar';
-        isSpeaking = true;
-      }
-    }
-
-    // Teclado
+    // Atajos de teclado para pasar páginas
     document.addEventListener('keydown', (e) => {
-      if (!document.getElementById('book-modal').classList.contains('active')) return;
-      if (e.key === 'ArrowRight') nextPage();
-      if (e.key === 'ArrowLeft') prevPage();
-      if (e.key === 'Escape') closeBook();
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSpread();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSpread();
+      if (e.key === 'Escape') document.getElementById('drawer').classList.remove('open');
     });
 
-    // Cargar al inicio
-    renderCatalog(fullStories);
+    // Reajuste responsivo
+    window.addEventListener('resize', () => {
+      renderSpread(currentLeftPage);
+    });
   </script>
 </body>
 </html>
