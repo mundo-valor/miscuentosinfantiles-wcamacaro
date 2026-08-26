@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cuentos Infantiles | Wilpia Camacaro de Rosales</title>
+  <meta name="description" content="Landing page interactiva para el libro Mis Cuentos Infantiles por Wilpia Camacaro de Rosales. Edición por Miguel Camacaro Pérez.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --bg-surface: #131d35;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --star-gold: #fbbf24;
+      --coral: #f43f5e;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fb923c;
+      --font-title: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Literata', serif;
+      --font-ui: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-ui);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Constelación animada de fondo */
+    .stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0a0f1d 75%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Encabezado */
+    header {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--star-gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 3rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .hero-content h1 span.highlight-1 { color: var(--star-gold); }
+    .hero-content h1 span.highlight-2 { color: var(--coral); }
+    .hero-content h1 span.highlight-3 { color: var(--sky); }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .badge-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+      color: var(--emerald);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--star-gold), var(--amber));
+      color: #000;
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(251, 191, 36, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Portada Book Cover 3D */
+    .book-showcase {
+      display: flex;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .book-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(145deg, #1e1b4b, #0f172a);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(56, 189, 248, 0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    .book-card .stars-words {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-family: var(--font-title);
+      font-size: 0.85rem;
+    }
+
+    .star-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .book-card h2 {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .book-card p.author {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .book-badge {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid var(--star-gold);
+      color: var(--star-gold);
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Sección de Valores */
+    .section-title {
+      text-align: center;
+      margin: 4rem 0 2.5rem;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-title);
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid-cuentos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .cuento-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .cuento-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sky);
+      box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+    }
+
+    .cuento-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .cuento-num {
+      font-family: var(--font-title);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cuento-value {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--sky);
+    }
+
+    .cuento-title {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .cuento-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .cuento-btn {
+      color: var(--star-gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Modal / Lector Interactivo */
+    .reader-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 15, 29, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .reader-modal.active {
+      display: flex;
+    }
+
+    .reader-container {
+      background: #0f172a;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+
+    .reader-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+    }
+
+    .reader-tools {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .reader-body {
+      padding: 2.5rem;
+      overflow-y: auto;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+    }
+
+    .reader-body h3 {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      color: var(--star-gold);
+      margin-bottom: 1rem;
+    }
+
+    .reader-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content h1 {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars-canvas"></div>
+
+  <div class="container">
+    <header>
+      <a href="#" class="brand">✨ Mis Cuentos Infantiles</a>
+      <nav class="nav-links">
+        <a href="#universo">Valores</a>
+        <a href="#capitulos">Cuentos</a>
+        <a href="#autora">Sobre la Autora</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="badge-author">🌱 Colección Pedagógica y Familiar</div>
+            <h1>Cuentos que iluminan <span class="highlight-1">valores</span> y guían <span class="highlight-3">corazones</span></h1>
+            <p class="hero-subtitle">
+              Una obra entrañable creada para descubrir la honestidad, el amor, el respeto y la solidaridad a través de personajes inolvidables.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="openStory(0)">📖 Comenzar a leer</button>
+              <a href="#capitulos" class="btn btn-secondary">Explorar 24 Cuentos</a>
+            </div>
+          </div>
+
+          <div class="book-showcase">
+            <div class="book-card">
+              <div class="stars-words">
+                <span class="star-tag" style="color:var(--coral);">Honestidad</span>
+                <span class="star-tag" style="color:var(--star-gold);">Gratitud</span>
+                <span class="star-tag" style="color:var(--sky);">Amor</span>
+                <span class="star-tag" style="color:var(--emerald);">Respeto</span>
+              </div>
+              <h2>Mis Cuentos Infantiles</h2>
+              <p class="author">Por Wilpia Camacaro de Rosales</p>
+              <span class="book-badge">MC Ediciones • 2ª Edición</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catálogo de Cuentos -->
+      <section id="capitulos">
+        <div class="section-title">
+          <h2>Explora las Fábulas</h2>
+          <p>Historias breves con enseñanzas eternas para leer en familia o en el salón de clases.</p>
+        </div>
+
+        <div class="grid-cuentos" id="stories-grid">
+          <!-- Inyectado vía JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal del Lector -->
+    <div class="reader-modal" id="reader-modal">
+      <div class="reader-container">
+        <div class="reader-header">
+          <div id="reader-meta" style="font-weight: 700; color: var(--sky);">Capítulo 1</div>
+          <div class="reader-tools">
+            <button class="tool-btn" onclick="toggleFontSize()">Aa Tamaño</button>
+            <button class="tool-btn" onclick="closeReader()">✕ Cerrar</button>
+          </div>
+        </div>
+        <div class="reader-body" id="reader-content">
+          <!-- Contenido dinámico -->
+        </div>
+        <div class="reader-footer">
+          <button class="btn btn-secondary" style="padding:0.5rem 1rem;" onclick="prevStory()">◀ Anterior</button>
+          <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="nextStory()">Siguiente ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <footer id="autora">
+      <div class="container">
+        <p><strong>Mis Cuentos Infantiles</strong> — Autora: Wilpia Camacaro de Rosales | Edición: Miguel Camacaro Pérez</p>
+        <p style="margin-top: 0.5rem; opacity: 0.6;">© Todos los derechos reservados. Edición Digital Interactiva.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Datos de los cuentos extraídos del libro
+    const stories = [
+      {
+        num: 1,
+        title: "La pajarita Paulita",
+        val: "La Honestidad",
+        desc: "Paulita acostumbraba a mentirle a sus amigos hasta que una emergencia familiar le enseñó el valor de la verdad.",
+        text: "<p>Érase una vez una pajarita llamada Paulita que acostumbraba a mentir frecuentemente. Una mañana se encontró con su amigo, el lorito Juan, quien iba al juego de béisbol. Paulita le jugó una broma diciendo que su mamá lo buscaba de urgencia.</p><p>Al día siguiente, cuando la abuelita de Paulita realmente enfermó de gravedad, nadie en el pueblo le creyó cuando salió a pedir ayuda médica.</p><p>Paulita lloró desconsoladamente al comprender las consecuencias de sus actos. Desde ese día, la pajarita Paulita nunca más mintió.</p>"
+      },
+      {
+        num: 2,
+        title: "El osito Daniel",
+        val: "La Solidaridad",
+        desc: "Daniel tenía su cartuchera repleta de útiles pero no compartía, hasta que un gesto desinteresado transformó su corazón.",
+        text: "<p>Érase una vez el osito Daniel, quien tenía una cartuchera repleta de colores y lápices, pero se negaba a prestarlos a sus compañeros en clase.</p><p>Un día, al incendiarse repentinamente el autobús escolar donde viajaba, Daniel perdió todo su morral. Al llegar a la escuela sin nada, su compañero el venadito Manuel se encargó de conseguirle útiles y obsequiarle un cuaderno nuevo.</p><p>El noble gesto conmovió a Daniel, convirtiéndose desde ese día en un compañero solidario y generoso.</p>"
+      },
+      {
+        num: 8,
+        title: "La tortuguita Camila",
+        val: "La Empatía y Amistad",
+        desc: "Camila no podía caminar al mismo ritmo en los paseos de amigos, enseñándoles la importancia de la verdadera inclusión.",
+        text: "<p>Camila la tortuguita se sentía triste porque su paso lento no le permitía seguir el ritmo de sus amigos durante los paseos.</p><p>Al escucharla, sus amigos el venadito José, el conejito Manuel y el gatito Andrés decidieron cambiar la dinámica para integrarla por completo y disfrutar juntos de sus poesías y risas en autobús.</p>"
+      },
+      {
+        num: 18,
+        title: "El canarito Miguel Andrés",
+        val: "La Libertad",
+        desc: "Un travieso canarito descubre el valor inestimable de volar libre tras ser rescatado de una jaula.",
+        text: "<p>El canarito Miguel Andrés desobedeció a sus padres acercándose a una jaula y quedó atrapado. Tras un incidente donde el dueño de la casa comprendió el dolor del encierro, liberó a todas las aves del jardín.</p><p>Desde entonces, el canarito y su familia visitaban la casa para regalar conciertos vespertinos, recordando que la libertad no tiene precio.</p>"
+      },
+      {
+        num: 22,
+        title: "El cardenalito Rafa",
+        val: "Conservación Natural",
+        desc: "Una hermosa historia sobre el respeto a la fauna silvestre y la preservación del cardenalito en su hábitat.",
+        text: "<p>El cardenalito Rafa fue atrapado por un cazador que pretendía comercializarlo. Tras tomar conciencia sobre el peligro de extinción de esta hermosa especie, fue liberado para formar su nido en paz en lo alto del cují.</p><p>Todos debemos contribuir activamente a la conservación de la naturaleza y sus especies.</p>"
+      },
+      {
+        num: 24,
+        title: "La venadita Samantha Victoria",
+        val: "Obediencia y Familia",
+        desc: "Una aventura en el bosque que enseña la importancia de atender a los consejos protectores de los mayores.",
+        text: "<p>Samantha Victoria se apartó del grupo familiar para beber agua en el río y se encontró frente a un peligro inminente. Al recordar los consejos prudentes de su mamá, supo esconderse a tiempo y regresar a salvo.</p><p>Desde aquel día, Samantha lidera con responsabilidad y madurez el cuidado de sus amiguitas.</p>"
+      }
+    ];
+
+    let currentStoryIndex = 0;
+    let isLargeFont = false;
+
+    // Renderizar catálogo
+    const grid = document.getElementById('stories-grid');
+    stories.forEach((s, idx) => {
+      const card = document.createElement('div');
+      card.className = 'cuento-card';
+      card.onclick = () => openStory(idx);
+      card.innerHTML = `
+        <div>
+          <div class="cuento-header">
+            <span class="cuento-num">Cuento #${s.num}</span>
+            <span class="cuento-value">${s.val}</span>
+          </div>
+          <h3 class="cuento-title">${s.title}</h3>
+          <p class="cuento-desc">${s.desc}</p>
+        </div>
+        <div class="cuento-btn">Leer ahora ➔</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Control del Lector
+    function openStory(index) {
+      currentStoryIndex = index;
+      const s = stories[index];
+      document.getElementById('reader-meta').innerText = `Capítulo ${s.num} •${s.val}`;
+      document.getElementById('reader-content').innerHTML = `
+        <h3>${s.title}</h3>${s.text}
+      `;
+      document.getElementById('reader-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReader() {
+      document.getElementById('reader-modal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function nextStory() {
+      if (currentStoryIndex < stories.length - 1) {
+        openStory(currentStoryIndex + 1);
+      } else {
+        openStory(0);
+      }
+    }
+
+    function prevStory() {
+      if (currentStoryIndex > 0) {
+        openStory(currentStoryIndex - 1);
+      } else {
+        openStory(stories.length - 1);
+      }
+    }
+
+    function toggleFontSize() {
+      const body = document.getElementById('reader-content');
+      isLargeFont = !isLargeFont;
+      body.style.fontSize = isLargeFont ? '1.4rem' : '1.15rem';
+    }
+
+    // Cerrar modal con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReader();
+      if (e.key === 'ArrowRight' && document.getElementById('reader-modal').classList.contains('active')) nextStory();
+      if (e.key === 'ArrowLeft' && document.getElementById('reader-modal').classList.contains('active')) prevStory();
+    });
+  </script>
+</body>
+</html>
