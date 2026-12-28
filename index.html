@@ -62,6 +62,7 @@ article h3{margin:12px 0 6px;flex:1}
 
 footer{background:none;text-align:center}
 footer .w{padding-block:20px}
+footer p{margin:0;line-height:1.8}
 
 dialog{width:min(920px,95vw);border:0;border-radius:14px;padding:14px}
 dialog::backdrop{background:#172b4dcc}
@@ -152,18 +153,19 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 
 <footer>
   <div class="w">
-    <p><strong>Miguel Camacaro Ediciones - Libros premium desde 2002 </strong><strong>Marquesi - un mundo de poesía-canción</strong>2026-Todos los derechos reservados.</p>
+    <p>
+      <strong>Miguel Camacaro Ediciones - Libros premium desde 2002</strong><br>
+      <strong>Marquesi - un mundo de poesía-canción</strong><br>
+      <small>© 2026 - Todos los derechos reservados.</small>
+    </p>
   </div>
 </footer>
 
-<!-- Lector de cuentos en PDF -->
+<!-- Lector de cuentos en PDF (solo lectura en línea, sin botón de descarga) -->
 <dialog id="lector" aria-labelledby="lt">
   <div style="position:sticky;top:0;display:flex;gap:12px;justify-content:space-between;align-items:center;background:#fff;color:#172b4d;padding-bottom:10px">
     <h3 id="lt" style="margin:0"></h3>
-    <div>
-      <a class="btn" id="pdfdl" target="_blank" rel="noopener">Abrir PDF</a>
-      <button class="btn p" onclick="lector.close()">Cerrar</button>
-    </div>
+    <button class="btn p" onclick="lector.close()">Cerrar</button>
   </div>
   <iframe id="pdfvisor" title="Cuentos en PDF"></iframe>
 </dialog>
@@ -207,8 +209,7 @@ const $=id=>document.getElementById(id);
 
 function abrirPDF(titulo, ruta){
   $('lt').textContent = titulo;
-  $('pdfvisor').src = ruta;
-  $('pdfdl').href = ruta;
+  $('pdfvisor').src = ruta + '#toolbar=0&navpanes=0';
   $('lector').showModal();
 }
 $('lector').onclose = () => $('pdfvisor').src = '';
@@ -239,9 +240,9 @@ $('elegir').onchange = e => {
   });
 };
 
-// Ajusta 'pdf/libro.pdf' a la ruta y nombre exacto del PDF que subiste a GitHub
+// Ruta del PDF del libro completo en tu repositorio de GitHub
 $('verlibro').onclick = () => abrirPDF('Mis cuentos infantiles', 'libro.pdf');
 </script>
 </body>
 </html>
-```[cite: 26]
+```[cite: 27]
