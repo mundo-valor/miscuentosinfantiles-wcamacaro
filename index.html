@@ -13,8 +13,8 @@
 :root{--azul:#1457a8;--rojo:#dc3545;--sol:#ffd45c;--tinta:#172b4d;--cielo:#e8f4ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:18px/1.65 Nunito,system-ui,sans-serif;color:var(--tinta);background:#17162b}
-/* Fondo de estrellas (mantén aquí el base64 de tu index_2.html o enlaza img/fondo.jpg) */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(23,22,43,.45),rgba(23,22,43,.45)),url("img/fondo.jpg") top center/900px repeat,#17162b}
+/* Fondo con la imagen fondo.jpg en la raíz del repositorio */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(23,22,43,.45),rgba(23,22,43,.45)),url("fondo.jpg") top center/cover no-repeat,#17162b}
 h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
 h2{font-size:2rem;color:var(--azul)}h3{font-size:1.25rem}
 .w{max-width:1080px;margin:auto;padding:40px 20px}
@@ -245,4 +245,13 @@ $('verlibro').onclick = () => abrirPDF('Mis cuentos infantiles', 'libro.pdf');
 </script>
 </body>
 </html>
-```[cite: 27]
+```[cite: 28]
+
+### Resumen de archivos en tu repositorio (todo en la raíz)
+* `index.html`[cite: 28]
+* `fondo.jpg` (la imagen que acabas de subir)[cite: 29]
+* `logo-mce.png`[cite: 28]
+* `logo-marquesi.png`[cite: 28]
+* `portada.jpg`[cite: 28]
+* `autora.jpg`[cite: 28]
+* `libro.pdf`[cite: 28]
