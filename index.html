@@ -38,9 +38,9 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid #f0a
 /* Tarjetas principales */
 #destacado,#cuentos,footer .w{width:min(1080px,100% - 24px);margin:16px auto;border-radius:18px;background:rgba(255,255,255,.97)}
 
-/* Sección dividida en 2: izquierda portada, derecha autora */
-.destacado-grid{display:grid;grid-template-columns:360px 1fr;gap:36px;align-items:start}
-.portada-libro{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+/* Sección dividida en 2: izquierda portada (centrada), derecha autora */
+.destacado-grid{display:grid;grid-template-columns:360px 1fr;gap:36px;align-items:center}
+.portada-libro{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);margin:0 auto}
 .autora-col{display:flex;flex-direction:column;gap:20px}
 .autora-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .foto{width:170px;flex-shrink:0;aspect-ratio:4/5;position:relative;background:var(--cielo);border-radius:85px 85px 12px 12px;overflow:hidden;display:grid;place-items:center}
@@ -95,7 +95,8 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 
   <div class="w" style="padding-top:10px;padding-bottom:14px">
     <div class="intro-texto">
-      <p>Veinticinco (25) cuentos para compartir en familia: ver, escuchar y leer juntos historias que inspiran honestidad, solidaridad, respeto y amor.    </div>
+      <p>Veinticinco (25) cuentos para compartir en familia: ver, escuchar y leer juntos historias que inspiran honestidad, solidaridad, respeto y amor.</p>
+    </div>
     <a class="btn p" href="#cuentos">Elegir un cuento</a>
     <button class="btn" id="verlibro">Leer el libro completo (PDF)</button>
     <a class="btn" style="background:#ffd45c;border-color:#ffd45c;color:#172b4d" href="https://paypal.me/spilimcurso" target="_blank" rel="noopener">Donar y apoyar</a>
@@ -238,8 +239,9 @@ $('elegir').onchange = e => {
   });
 };
 
+// Ajusta 'pdf/historietas-completo.pdf' a la ruta y nombre exacto del PDF que subiste a GitHub
 $('verlibro').onclick = () => abrirPDF('Mis cuentos infantiles (Historietas completas)', 'pdf/historietas-completo.pdf');
 </script>
 </body>
 </html>
-```[cite: 25]
+```[cite: 26]
